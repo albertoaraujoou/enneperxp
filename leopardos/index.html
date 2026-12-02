@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Laboratorio interactivo del modelo de reacción-difusión que explica las manchas del leopardo.">
+  <title>El código de las manchas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Volver al inicio"><span class="brand-mark"></span>Biología del caos</a>
+    <nav><a href="#modelo">El modelo</a><a href="#laboratorio">Laboratorio</a><a href="#emergencia">Emergencia</a></nav>
+    <button class="sound" id="resetTop">Reiniciar patrón</button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <canvas id="heroCanvas" aria-label="Simulación animada de manchas de leopardo"></canvas>
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Reacción + difusión / Experimento 01</p>
+        <h1>El código<br><em>de las manchas</em></h1>
+        <p class="lede">Dos sustancias invisibles compiten bajo la piel. De ese pulso químico nacen rosetas, bandas y puntos: orden espontáneo escrito por el caos.</p>
+        <a class="cta" href="#laboratorio">Entrar al laboratorio <span>↓</span></a>
+      </div>
+      <div class="hero-stat"><span>1952</span><p>Alan Turing propone que la difusión puede crear forma.</p></div>
+      <div class="scroll-note">Desliza para observar el mecanismo</div>
+    </section>
+
+    <section class="statement" id="modelo">
+      <p class="section-tag">La paradoja de Turing</p>
+      <div class="statement-grid">
+        <h2>Cuando dos sustancias se dispersan a distinta velocidad, el equilibrio puede <em>romperse solo.</em></h2>
+        <div class="body-copy"><p>Un <b>activador</b> produce más de sí mismo. Un <b>inhibidor</b> lo frena y viaja más deprisa. La tensión entre ambos amplifica pequeñas irregularidades hasta convertirlas en un patrón visible.</p><p>No existe un plano maestro. Cada mancha es la huella de millones de interacciones locales.</p></div>
+      </div>
+      <div class="chemistry">
+        <div class="chem-card activator"><div class="orb"></div><span>U</span><h3>Activador</h3><p>Alimenta la reacción y concentra el pigmento.</p></div>
+        <div class="operator">+</div>
+        <div class="chem-card inhibitor"><div class="orb"></div><span>V</span><h3>Inhibidor</h3><p>Se difunde rápido y limita el crecimiento.</p></div>
+        <div class="operator">=</div>
+        <div class="chem-card result"><div class="mini-pattern"></div><span>Δ</span><h3>Patrón</h3><p>La inestabilidad se fija como geometría.</p></div>
+      </div>
+    </section>
+
+    <section class="lab" id="laboratorio">
+      <div class="lab-head"><div><p class="section-tag">Simulador Gray–Scott</p><h2>Cambia las reglas.<br>Observa la piel.</h2></div><p>Haz clic o arrastra sobre la simulación para sembrar una perturbación. El resultado nunca se repite exactamente.</p></div>
+      <div class="sim-shell">
+        <div class="sim-view"><canvas id="simCanvas" aria-label="Simulador interactivo de reacción-difusión"></canvas><div class="sim-label"><span class="live-dot"></span> Sistema activo</div><div class="coordinates" id="coordinates">x 000 / y 000</div></div>
+        <aside class="controls">
+          <div class="preset-row"><button data-preset="leopard" class="active">Rosetas</button><button data-preset="spots">Puntos</button><button data-preset="stripes">Rayas</button></div>
+          <label><span>Alimentación <b>f</b></span><output id="feedOut">0.037</output><input id="feed" type="range" min="0.01" max="0.08" step="0.001" value="0.037"></label>
+          <label><span>Eliminación <b>k</b></span><output id="killOut">0.060</output><input id="kill" type="range" min="0.035" max="0.075" step="0.001" value="0.060"></label>
+          <label><span>Velocidad</span><output id="speedOut">8×</output><input id="speed" type="range" min="1" max="16" step="1" value="8"></label>
+          <div class="equation"><span>∂u/∂t</span> = D<sub>u</sub>∇²u − uv² + f(1−u)<br><span>∂v/∂t</span> = D<sub>v</sub>∇²v + uv² − (f+k)v</div>
+          <button class="reset" id="reset">Sembrar de nuevo</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="emergence" id="emergencia">
+      <p class="section-tag">De ruido a identidad</p>
+      <h2>La forma no se diseña.<br><em>La forma emerge.</em></h2>
+      <div class="timeline">
+        <article><span>00:00</span><div class="stage noise"></div><h3>Fluctuación</h3><p>Una diferencia microscópica rompe la uniformidad.</p></article>
+        <article><span>00:12</span><div class="stage waves"></div><h3>Competencia</h3><p>Activador e inhibidor generan ondas químicas.</p></article>
+        <article><span>00:48</span><div class="stage spots"></div><h3>Estabilización</h3><p>Las ondas se separan a una distancia característica.</p></article>
+        <article><span>01:20</span><div class="stage rosettes"></div><h3>Identidad</h3><p>El patrón se convierte en una piel irrepetible.</p></article>
+      </div>
+      <blockquote>“La estructura de un organismo puede surgir de las leyes físicas actuando desde dentro.”<cite>— Idea central de la morfogénesis de Turing</cite></blockquote>
+    </section>
+  </main>
+  <footer><span class="brand"><i class="brand-mark"></i>Biología del caos</span><p>Un experimento digital sobre morfogénesis.</p><a href="#inicio">Volver arriba ↑</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
